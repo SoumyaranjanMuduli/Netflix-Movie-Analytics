@@ -1,0 +1,9 @@
+WITH raw_genome_tags AS (
+    SELECT *
+    FROM NETFLIX.RAW.RAW_GENOME_TAGS
+)
+
+SELECT
+    tagid AS tag_id,
+    tag
+FROM raw_genome_tags

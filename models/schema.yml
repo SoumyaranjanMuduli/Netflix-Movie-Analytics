@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: dim_movies
+    description: "A dimension table containing movie information."
+    columns:
+      - name: movie_id
+        description: "Primary key of the movie."
+        tests:
+          - not_null
+
+      - name: movie_title
+        description: "The title of the movie."
+        tests:
+          - not_null
+
+      - name: genre_array
+        description: "List of genres in array format."
+
+      - name: genres
+        description: "Raw genres data in string format."
+
+  - name: dim_users
+    description: "A dimension table containing user information."
+    columns:
+      - name: user_id
+        description: "Unique identifier of the user."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_genome_tags
+    description: "A dimension table containing genome tags information."
+    columns:
+      - name: tag_id
+        description: "Unique identifier of the tag."
+        tests:
+          - unique
+          - not_null
+
+      - name: tag_name
+        description: "The name of the tag."
+        tests:
+          - not_null
+
+  - name: fact_ratings
+    description: "A fact table containing user ratings for movies."
+    columns:
+      - name: user_id
+        description: "The ID of the user who provided the rating."
+        tests:
+          - not_null
+
+      - name: movie_id
+        description: "The ID of the movie that was rated."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_movies')
+              field: movie_id
+
+      - name: rating
+        description: "The rating given by the user."
+        tests:
+          - not_null
+
+      - name: rating_timestamp
+        description: "The timestamp when the rating was given."
+
+  - name: fact_genome_scores
+    description: "A fact table containing genome scores for movies and tags."
+    columns:
+      - name: movie_id
+        description: "The ID of the movie."
+        tests:
+          - not_null
+
+      - name: tag_id
+        description: "The ID of the tag."
+        tests:
+          - not_null
+
+      - name: relevance_score
+        description: "The relevance score (0-1) of the tag for the movie."
+        tests:
+          - not_null
